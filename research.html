@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research - Brahmatron.ai</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --tango: #f47b1f;
+            --buttercup: #f8a62a;
+            --sea-buckthorn: #f1c40e;
+            --tundora: #4a4a4a;
+            --alto: #dbdbdb;
+            --dark: #2a2a2a;
+            --darker: #1e1e1e;
+            --dark-bg: #232323;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', sans-serif;
+        }
+        
+        body {
+            background-color: var(--darker);
+            color: var(--alto);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            color: var(--buttercup);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--tundora) 0%, var(--dark) 100%);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 28px;
+            color: var(--buttercup);
+            text-shadow: 0 0 10px rgba(248, 166, 42, 0.4);
+        }
+        
+        .logo-dot {
+            color: var(--tango);
+            font-size: 32px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: var(--alto);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            padding: 8px 15px;
+            border-radius: 30px;
+        }
+        
+        nav a:hover {
+            color: var(--buttercup);
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        nav a.active {
+            color: var(--tango);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .cta-button {
+            background: linear-gradient(90deg, var(--tango) 0%, var(--buttercup) 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(244, 123, 31, 0.4);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(244, 123, 31, 0.6);
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%232a2a2a" width="100" height="100"/><path fill="%233a3a3a" d="M0 0L100 100M100 0L0 100" stroke-width="0.5"/></svg>');
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 60px;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: white;
+            text-shadow: 0 0 15px rgba(244, 123, 31, 0.7);
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 10px;
+        }
+        
+        .breadcrumb li {
+            display: flex;
+            align-items: center;
+        }
+        
+        .breadcrumb a {
+            color: var(--buttercup);
+            text-decoration: none;
+        }
+        
+        .breadcrumb li:not(:last-child):after {
+            content: '/';
+            margin-left: 10px;
+            color: var(--alto);
+        }
+        
+        /* Research Section */
+        .research {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--tango) 0%, var(--buttercup) 100%);
+            margin: 15px auto;
+            border-radius: 10px;
+        }
+        
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .research-card {
+            background: var(--dark);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid var(--tundora);
+            height: 100%;
+        }
+        
+        .research-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .research-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--buttercup) 0%, var(--sea-buckthorn) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: white;
+        }
+        
+        .research-card h3 {
+            margin-bottom: 15px;
+            color: var(--buttercup);
+        }
+        
+        .research-card p {
+            color: var(--alto);
+            margin-bottom: 20px;
+        }
+        
+        .research-link {
+            color: var(--tango);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* Publications Section */
+        .publications {
+            padding: 60px 0;
+            background-color: var(--dark-bg);
+            border-radius: 30px;
+        }
+        
+        .publication-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .publication-item {
+            background: var(--dark);
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            gap: 20px;
+            border: 1px solid var(--tundora);
+        }
+        
+        .publication-year {
+            min-width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--tango) 0%, var(--buttercup) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: white;
+        }
+        
+        .publication-content h3 {
+            margin-bottom: 10px;
+            color: var(--buttercup);
+        }
+        
+        .publication-content p {
+            color: var(--alto);
+            margin-bottom: 10px;
+        }
+        
+        .publication-link {
+            color: var(--tango);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* Team Section */
+        .team {
+            padding: 60px 0;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .team-member {
+            background: var(--dark);
+            border-radius: 20px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid var(--tundora);
+        }
+        
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .member-img {
+            height: 200px;
+            background: linear-gradient(135deg, var(--tango) 0%, var(--buttercup) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 50px;
+        }
+        
+        .member-info {
+            padding: 20px;
+        }
+        
+        .member-info h3 {
+            margin-bottom: 5px;
+            color: var(--buttercup);
+        }
+        
+        .member-role {
+            color: var(--tango);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .member-desc {
+            color: var(--alto);
+            margin-bottom: 15px;
+        }
+        
+        .member-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .member-social a {
+            color: var(--alto);
+            transition: all 0.3s ease;
+        }
+        
+        .member-social a:hover {
+            color: var(--tango);
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--tundora) 0%, var(--dark) 100%);
+            text-align: center;
+            border-radius: 30px;
+            margin: 60px 0;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .cta-section p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.2rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--tundora) 0%, var(--dark) 100%);
+            color: var(--alto);
+            padding: 60px 0 30px;
+            border-radius: 30px 30px 0 0;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: var(--buttercup);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-column a {
+            color: var(--alto);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: var(--tango);
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: var(--tango);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+        
+        /* AI Chatbot */
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .chatbot-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--tango) 0%, var(--buttercup) 100%);
+            color: white;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .chatbot-box {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 350px;
+            height: 450px;
+            background: var(--dark);
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--tundora);
+        }
+        
+        .chatbot-header {
+            background: linear-gradient(90deg, var(--tango) 0%, var(--buttercup) 100%);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 700;
+        }
+        
+        .chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .message {
+            padding: 10px 15px;
+            border-radius: 18px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+        
+        .bot-message {
+            background: var(--tundora);
+            color: var(--alto);
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .user-message {
+            background: linear-gradient(90deg, var(--tango) 0%, var(--buttercup) 100%);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .chatbot-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid var(--tundora);
+            background: var(--dark-bg);
+        }
+        
+        .chatbot-input input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 30px;
+            background: var(--tundora);
+            color: var(--alto);
+            outline: none;
+        }
+        
+        .chatbot-input button {
+            margin-left: 10px;
+            background: var(--tango);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .publication-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .publication-year {
+                align-self: center;
+            }
+            
+            .chatbot-box {
+                width: 300px;
+                height: 400px;
+                right: -20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span class="logo-text">Brahmatron.</span>
+                <span class="logo-dot">ai</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="solutions.html">Solutions</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="research.html" class="active">Research</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="cta-button">Get Started</button>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Research & Development</h1>
+            <ul class="breadcrumb">
+                <li><a href="index.html">Home</a></li>
+                <li>Research</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Research Areas -->
+    <section class="research">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Research Focus Areas</h2>
+            </div>
+            <div class="research-grid">
+                <div class="research-card">
+                    <div class="research-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Edge AI Algorithms</h3>
+                    <p>Developing lightweight machine learning models optimized for edge devices with limited computational resources.</p>
+                    <a href="#" class="research-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="research-card">
+                    <div class="research-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3>Hardware Optimization</h3>
+                    <p>Researching specialized hardware architectures for efficient AI inference at the edge with minimal power consumption.</p>
+                    <a href="#" class="research-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="research-card">
+                    <div class="research-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3>Federated Learning</h3>
+                    <p>Exploring privacy-preserving distributed learning techniques that keep data on devices while improving models.</p>
+                    <a href="#" class="research-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications Section -->
+    <section class="publications">
+        <div class="container">
+            <div class="section-title">
+                <h2>Recent Publications</h2>
+            </div>
+            <div class="publication-list">
+                <div class="publication-item">
+                    <div class="publication-year">2023</div>
+                    <div class="publication-content">
+                        <h3>Optimizing Neural Networks for Edge Deployment in Resource-Constrained Environments</h3>
+                        <p>IEEE Conference on Computer Vision and Pattern Recognition</p>
+                        <a href="#" class="publication-link">Read Paper <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <div class="publication-year">2023</div>
+                    <div class="publication-content">
+                        <h3>Thermal-Aware Scheduling for AI Workloads on Edge Devices</h3>
+                        <p>ACM International Conference on Embedded Software</p>
+                        <a href="#" class="publication-link">Read Paper <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <div class="publication-year">2022</div>
+                    <div class="publication-content">
+                        <h3>Adaptive Precision Quantization for Efficient Edge Inference</h3>
+                        <p>Neural Information Processing Systems</p>
+                        <a href="#" class="publication-link">Read Paper <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <div class="publication-year">2022</div>
+                    <div class="publication-content">
+                        <h3>EdgeAI: A Framework for Distributed Intelligence in IoT Networks</h3>
+                        <p>IEEE Internet of Things Journal</p>
+                        <a href="#" class="publication-link">Read Paper <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team">
+        <div class="container">
+            <div class="section-title">
+                <h2>Research Team</h2>
+            </div>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-img">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="member-info">
+                        <h3>Dr. Arjun Patel</h3>
+                        <div class="member-role">Chief Research Officer</div>
+                        <p class="member-desc">PhD in Computer Vision with 15+ years of experience in AI research.</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-img">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="member-info">
+                        <h3>Dr. Priya Sharma</h3>
+                        <div class="member-role">Lead AI Researcher</div>
+                        <p class="member-desc">Specialized in neural network optimization and edge deployment.</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-img">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="member-info">
+                        <h3>Dr. Ravi Kumar</h3>
+                        <div class="member-role">Hardware Architect</div>
+                        <p class="member-desc">Expert in AI accelerator design and low-power computing.</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-img">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="member-info">
+                        <h3>Dr. Anjali Mehta</h3>
+                        <div class="member-role">Senior Data Scientist</div>
+                        <p class="member-desc">Focuses on federated learning and privacy-preserving AI.</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Collaborate With Our Research Team</h2>
+            <p>We're always interested in exploring partnerships with academic institutions and industry researchers.</p>
+            <button class="cta-button">Contact Our Research Team</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Brahmatron.ai</h3>
+                    <p>Creating innovative AI edge computing solutions tailored for the unique needs and challenges of the Indian market.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="solutions.html">Solutions</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">API Reference</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                        <li><a href="#">Case Studies</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Bengaluru, India</li>
+                        <li><i class="fas fa-phone"></i> +91 9876543210</li>
+                        <li><i class="fas fa-envelope"></i> info@brahmatron.ai</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Brahmatron.ai. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-container">
+        <button class="chatbot-button" id="chatbotToggle">
+            <i class="fas fa-robot"></i>
+        </button>
+        <div class="chatbot-box" id="chatbotBox">
+            <div class="chatbot-header">
+                <h3>Brahmatron AI Assistant</h3>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="message bot-message">
+                    Hello! I'm Brahmatron AI assistant. How can I help you today?
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="userInput" placeholder="Type your message...">
+                <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple JavaScript for interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add animation to feature cards on scroll
+            const featureCards = document.querySelectorAll('.research-card, .team-member, .publication-item');
+            
+            function checkScroll() {
+                featureCards.forEach(card => {
+                    const cardPosition = card.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.3;
+                    
+                    if (cardPosition < screenPosition) {
+                        card.style.opacity = 1;
+                        card.style.transform = 'translateY(0)';
+                    }
+                });
+            }
+            
+            // Set initial state for animation
+            featureCards.forEach(card => {
+                card.style.opacity = 0;
+                card.style.transform = 'translateY(50px)';
+                card.style.transition = 'all 0.5s ease';
+            });
+            
+            window.addEventListener('scroll', checkScroll);
+            checkScroll(); // Check on initial load
+            
+            // CTA button interaction
+            const ctaButtons = document.querySelectorAll('.cta-button');
+            ctaButtons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px)';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Chatbot functionality
+            const chatbotToggle = document.getElementById('chatbotToggle');
+            const chatbotBox = document.getElementById('chatbotBox');
+            const userInput = document.getElementById('userInput');
+            const sendMessage = document.getElementById('sendMessage');
+            const chatbotMessages = document.getElementById('chatbotMessages');
+            
+            chatbotToggle.addEventListener('click', function() {
+                chatbotBox.style.display = chatbotBox.style.display === 'flex' ? 'none' : 'flex';
+            });
+            
+            function addMessage(message, isUser) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message');
+                messageDiv.classList.add(isUser ? 'user-message' : 'bot-message');
+                messageDiv.textContent = message;
+                chatbotMessages.appendChild(messageDiv);
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }
+            
+            function getBotResponse(userMessage) {
+                // Simple response logic - in a real implementation, this would connect to an API
+                userMessage = userMessage.toLowerCase();
+                
+                if (userMessage.includes('research') || userMessage.includes('development')) {
+                    return "Our research focuses on edge AI algorithms, hardware optimization, and federated learning. Would you like to know more about a specific area?";
+                } else if (userMessage.includes('publication') || userMessage.includes('paper')) {
+                    return "We've published several papers on edge AI optimization. You can find them in our publications section. Is there a specific topic you're interested in?";
+                } else if (userMessage.includes('team') || userMessage.includes('researcher')) {
+                    return "Our research team is led by Dr. Arjun Patel and includes experts in various AI disciplines. Would you like to collaborate with us?";
+                } else if (userMessage.includes('hello') || userMessage.includes('hi') || userMessage.includes('hey')) {
+                    return "Hello there! How can I assist you with our research initiatives today?";
+                } else if (userMessage.includes('contact') || userMessage.includes('email')) {
+                    return "You can reach our research team at research@brahmatron.ai. Would you like me to provide more specific contact information?";
+                } else {
+                    return "I'm still learning about Brahmatron's research. For detailed information, please visit our website or contact our research team.";
+                }
+            }
+            
+            function handleUserMessage() {
+                const message = userInput.value.trim();
+                if (message) {
+                    addMessage(message, true);
+                    userInput.value = '';
+                    
+                    // Simulate typing delay
+                    setTimeout(() => {
+                        const response = getBotResponse(message);
+                        addMessage(response, false);
+                    }, 1000);
+                }
+            }
+            
+            sendMessage.addEventListener('click', handleUserMessage);
+            
+            userInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    handleUserMessage();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
